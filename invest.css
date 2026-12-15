@@ -1,0 +1,98 @@
+/* invest.css · styles for the "Partnerships & Investor Inquiries" section (#invest),
+   the hero "Partner" button (.inv-cta) and the footer Privacy Policy link.
+   Scoped with .inv / .inv-* / #invest so it does not change option B styles.
+   Uses option B's CSS variables (--bg, --ink, --em, --red, --line) and Manrope. */
+
+#invest{scroll-margin-top:24px}
+
+/* hero button */
+.inv-cta-wrap{margin-top:20px}
+.inv-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--em,#0B6E4F);color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 20px rgba(11,110,79,.25);transition:transform .2s ease,background .2s ease}
+.inv-cta:hover{background:#095c42;transform:translateY(-2px)}
+.inv-cta:focus-visible,.inv a:focus-visible,.inv input:focus-visible,.inv select:focus-visible,.inv textarea:focus-visible,.inv button:focus-visible{outline:3px solid rgba(11,110,79,.45);outline-offset:2px}
+
+/* intro */
+.inv .inv-flags{display:flex;gap:10px;margin-bottom:16px}
+.inv .inv-flag{display:block;width:52px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(31,35,40,.18),0 2px 6px rgba(31,35,40,.12)}
+.inv .inv-intro p+p{color:var(--body,#3A4047)}
+
+/* card + form */
+.inv .inv-card{margin-top:26px;background:#fff;border:1px solid var(--line,#E6DFD3);border-radius:24px;padding:30px;box-shadow:0 14px 36px rgba(31,35,40,.06)}
+.inv .inv-fieldset{border:0;margin:0;padding:0;min-width:0}
+.inv legend{font-size:16px;font-weight:800;color:var(--ink,#1F2328);padding:0;margin-bottom:12px}
+.inv .inv-opt{font-weight:600;color:var(--muted,#5B6168);font-size:.88em}
+.inv .inv-req{color:var(--red,#D9402E);font-weight:800}
+.inv .inv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.inv .inv-chip{position:relative;display:block;cursor:pointer}
+.inv .inv-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.inv .inv-chip-box{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line,#E6DFD3);border-radius:16px;background:var(--bg,#FAF7F2);transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;height:100%}
+.inv .inv-chip:hover .inv-chip-box{border-color:#BFD9CC}
+.inv .inv-chip input:checked+.inv-chip-box{border-color:var(--em,#0B6E4F);background:var(--em-tint,#E3F1EA);box-shadow:0 0 0 1px var(--em,#0B6E4F) inset}
+.inv .inv-chip input:focus-visible+.inv-chip-box{outline:3px solid rgba(11,110,79,.45);outline-offset:2px}
+.inv .inv-chip-logo{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--line,#E6DFD3);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inv .inv-chip-logo img,.inv .inv-chip-logo picture{display:block;width:100%;height:100%;object-fit:contain}
+.inv .inv-chip-other{font-size:22px;font-weight:800;color:var(--em,#0B6E4F)}
+.inv .inv-chip-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.inv .inv-chip-text b{font-size:15px;color:var(--ink,#1F2328);font-weight:800}
+.inv .inv-chip-text small{font-size:12.5px;color:var(--muted,#5B6168);margin-top:2px}
+.inv .inv-check{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC6B6;background:#fff;flex-shrink:0;position:relative}
+.inv .inv-chip input:checked+.inv-chip-box .inv-check{background:var(--em,#0B6E4F);border-color:var(--em,#0B6E4F)}
+.inv .inv-chip input:checked+.inv-chip-box .inv-check:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+.inv .inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:24px}
+.inv .inv-span{grid-column:1/-1}
+.inv .inv-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.inv .inv-field label{font-size:14.5px;font-weight:700;color:var(--ink,#1F2328)}
+.inv input[type=text],.inv input[type=email],.inv input[type=tel],.inv select,.inv textarea{width:100%;font:inherit;font-size:16px;color:var(--ink,#1F2328);background:#fff;border:1.5px solid #D9D1C3;border-radius:12px;padding:11px 14px;transition:border-color .18s ease,box-shadow .18s ease}
+.inv textarea{resize:vertical;min-height:120px}
+.inv input:focus,.inv select:focus,.inv textarea:focus{border-color:var(--em,#0B6E4F);box-shadow:0 0 0 3px rgba(11,110,79,.15);outline:none}
+.inv .inv-invalid{border-color:var(--red,#D9402E)!important}
+.inv ::placeholder{color:#8A8F95}
+
+.inv .inv-consent{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-size:14.5px;color:var(--body,#3A4047);cursor:pointer}
+.inv .inv-consent input{width:19px;height:19px;margin-top:2px;accent-color:var(--em,#0B6E4F);flex-shrink:0}
+.inv .inv-accredited{margin-top:20px;padding-top:18px;border-top:1px solid var(--line,#E6DFD3)}
+
+.inv .inv-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+
+.inv .inv-actions{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.inv .inv-submit{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:#fff;background:var(--em,#0B6E4F);padding:13px 30px;border-radius:999px;box-shadow:0 8px 20px rgba(11,110,79,.22);transition:background .2s ease,transform .2s ease}
+.inv .inv-submit:hover{background:#095c42;transform:translateY(-1px)}
+.inv .inv-submit[disabled]{opacity:.65;cursor:progress;transform:none}
+.inv .inv-submit-note{flex:1 1 280px;margin:0;font-size:13px;line-height:1.5;color:var(--muted,#5B6168)}
+.inv a{color:var(--em,#0B6E4F);font-weight:700}
+.inv .inv-status{margin-top:14px;font-size:14.5px;font-weight:700;color:var(--red,#D9402E)}
+.inv .inv-status[hidden]{display:none}
+
+.inv .inv-thanks{text-align:center;padding:34px 16px}
+.inv .inv-thanks[hidden]{display:none}
+.inv .inv-thanks:focus{outline:none}
+.inv .inv-thanks-icon{display:inline-flex;width:58px;height:58px;border-radius:50%;align-items:center;justify-content:center;background:var(--em-tint,#E3F1EA);color:var(--em,#0B6E4F);font-size:28px;font-weight:800}
+.inv .inv-thanks h3{margin-top:16px;font-size:24px}
+.inv .inv-thanks p{color:var(--body,#3A4047)}
+
+.inv .inv-legal{margin-top:20px;font-size:12.5px;line-height:1.6;color:var(--muted,#5B6168)}
+.inv .inv-links{margin-top:12px;font-size:13.5px}
+footer .inv-footer-link{color:var(--em,#0B6E4F);font-weight:700;text-decoration:none}
+footer .inv-footer-link:hover{text-decoration:underline}
+
+/* privacy page */
+.inv-privacy{max-width:820px}
+.inv-privacy .inv-pp-head{padding:26px 0 8px;border-bottom:2px solid var(--ink,#1F2328)}
+.inv-privacy .inv-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;color:var(--em,#0B6E4F);font-size:14.5px}
+.inv-privacy h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--ink,#1F2328);margin-top:14px}
+.inv-privacy .inv-eff{margin-top:10px;font-size:14px;color:var(--muted,#5B6168);font-weight:600}
+.inv-privacy h2{font-size:21px;font-weight:800;color:var(--ink,#1F2328);margin-top:34px;letter-spacing:-.015em}
+.inv-privacy p,.inv-privacy li{font-size:16px;line-height:1.7}
+.inv-privacy ul{margin:10px 0 0 22px}
+.inv-privacy li{margin-top:4px}
+.inv-privacy a{color:var(--em,#0B6E4F);font-weight:700}
+
+@media (max-width:640px){
+ .inv .inv-card{padding:22px 16px;border-radius:20px}
+ .inv .inv-grid{grid-template-columns:1fr}
+ .inv .inv-chips{grid-template-columns:1fr}
+ .inv .inv-actions{align-items:stretch;flex-direction:column;gap:12px}
+ .inv .inv-submit{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.inv-cta,.inv .inv-submit{transition:none}.inv-cta:hover,.inv .inv-submit:hover{transform:none}}
