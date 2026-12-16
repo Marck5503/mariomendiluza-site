@@ -1,9 +1,8 @@
 /* invest.js · submit handling for the #invest form.
    - Validates required fields (the form uses novalidate so messages are consistent).
-   - While action is still "FORM_ENDPOINT_PLACEHOLDER", nothing is sent: the visitor
-     sees a notice instead of a fake thank-you.
-   - Once wired to Formspree, submits with fetch (Accept: application/json) and shows
-     the thank-you panel on success. Without JavaScript the form does a normal POST. */
+   - Submits with fetch to the FormSubmit AJAX endpoint (Accept: application/json)
+     and shows the thank-you panel on success. Without JavaScript the form does a
+     normal POST to the form action. */
 (function () {
   var form = document.getElementById('invest-form');
   if (!form) return;
@@ -44,26 +43,26 @@
     if (!validate()) return;
 
     // Honeypot filled: silently act as if sent, send nothing.
-    var hp = form.querySelector('input[name="_gotcha"]');
+    var hp = form.querySelector('input[name="_honey"]');
     if (hp && hp.value) { done(); return; }
 
     var action = form.getAttribute('action') || '';
-    if (!action || action.indexOf('FORM_ENDPOINT_PLACEHOLDER') !== -1) {
-      showStatus('This form is not connected yet, so your message was not sent.');
+    if (!action) {
+      showStatus('Sorry, your message could not be sent. Please try again later.');
       return;
     }
+    // Use FormSubmit's AJAX endpoint so the page can show the thank-you panel.
+    var endpoint = action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
 
     btn.disabled = true;
     var label = btn.textContent;
     btn.textContent = 'Sending…';
-    fetch(action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
       .then(function (res) {
-        if (res.ok) { done(); return; }
         return res.json().catch(function () { return {}; }).then(function (data) {
-          var msg = data && data.errors && data.errors.length
-            ? data.errors.map(function (x) { return x.message; }).join(', ')
-            : 'Sorry, your message could not be sent. Please try again later.';
-          showStatus(msg);
+          // FormSubmit answers { success: "true" | "false", message: "..." }.
+          if (res.ok && String(data.success) === 'true') { done(); return; }
+          showStatus('Sorry, your message could not be sent. Please try again later.');
         });
       })
       .catch(function () { showStatus('Sorry, your message could not be sent. Please check your connection and try again.'); })
